@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+
+    <title th:text="${item.name} + ' | Wardrobe'">Clothing item | Wardrobe</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        .item-page {
+            width: min(1100px, 88%);
+            margin: 0 auto;
+            padding: 65px 0;
+        }
+
+        .item-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 65px;
+            align-items: start;
+        }
+
+        .item-photo {
+            width: 100%;
+            max-height: 720px;
+            object-fit: contain;
+            background: #f5f5f5;
+        }
+
+        .item-information {
+            padding-top: 15px;
+        }
+
+        .item-information h1 {
+            margin: 25px 0 35px;
+            font-size: clamp(30px, 4vw, 46px);
+            font-weight: 400;
+            line-height: 1.1;
+        }
+
+        .item-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px 20px;
+            padding: 30px 0;
+            border-top: 1px solid #e8e8e8;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .item-detail {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .item-detail-label {
+            color: #999;
+            font-size: 9px;
+            letter-spacing: 1.8px;
+        }
+
+        .item-detail-value {
+            color: #222;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .item-wear {
+            padding: 25px 0;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .item-wear strong {
+            display: block;
+            margin-top: 12px;
+            font-size: 30px;
+            font-weight: 300;
+        }
+
+        .item-notes {
+            padding-top: 25px;
+        }
+
+        .item-notes p {
+            margin-top: 12px;
+            color: #555;
+            font-size: 14px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 35px;
+            color: #777;
+            font-size: 11px;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #171717;
+        }
+
+        @media (max-width: 700px) {
+            .item-page {
+                width: 90%;
+                padding: 35px 0 50px;
+            }
+
+            .item-layout {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .item-information {
+                padding-top: 0;
+            }
+
+            .item-information h1 {
+                font-size: 34px;
+            }
+
+            .item-details {
+                gap: 25px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="/" class="logo">WARDROBE<span>.</span></a>
+
+    <nav class="navigation">
+        <a href="/" class="nav-link">MY WARDROBE</a>
+        <a href="/add.html" class="nav-link">ADD ITEM <span>+</span></a>
+    </nav>
+
+    <span class="header-caption">PERSONAL ARCHIVE</span>
+</header>
+
+<main class="item-page">
+
+    <a href="/" class="back-link">← BACK TO WARDROBE</a>
+
+    <article class="item-layout">
+
+        <div>
+            <img
+                    class="item-photo"
+                    th:src="@{/api/clothing/{id}/image(id=${item.id})}"
+                    th:alt="${item.name}"
+            >
+        </div>
+
+        <div class="item-information">
+
+            <div class="eyebrow"
+                 th:text="${item.category ?: 'CLOTHING ITEM'}">
+                CATEGORY
+            </div>
+
+            <h1 th:text="${item.name ?: 'Без названия'}">
+                Clothing item
+            </h1>
+
+            <div class="item-details">
+
+                <div class="item-detail">
+                    <span class="item-detail-label">ЦВЕТ</span>
+                    <span class="item-detail-value"
+                          th:text="${item.color ?: '—'}">—</span>
+                </div>
+
+                <div class="item-detail">
+                    <span class="item-detail-label">БРЕНД</span>
+                    <span class="item-detail-value"
+                          th:text="${item.brand ?: '—'}">—</span>
+                </div>
+
+                <div class="item-detail">
+                    <span class="item-detail-label">СЕЗОН</span>
+                    <span class="item-detail-value"
+                          th:text="${item.season == null or item.season.isEmpty() ? '—' : #strings.listJoin(item.season, ', ')}">
+                        —
+                    </span>
+                </div>
+
+                <div class="item-detail">
+                    <span class="item-detail-label">СТИЛЬ</span>
+                    <span class="item-detail-value"
+                          th:text="${item.style == null or item.style.isEmpty() ? '—' : #strings.listJoin(item.style, ', ')}">
+                        —
+                    </span>
+                </div>
+
+                <div class="item-detail">
+                    <span class="item-detail-label">ДОБАВЛЕНО</span>
+                    <span class="item-detail-value"
+                          th:text="${item.createdAt ?: '—'}">—</span>
+                </div>
+
+                <div class="item-detail">
+                    <span class="item-detail-label">ПОСЛЕДНЯЯ НОСКА</span>
+                    <span class="item-detail-value"
+                          th:text="${item.lastWorn ?: '—'}">—</span>
+                </div>
+
+            </div>
+
+            <div class="item-wear">
+                <span class="item-detail-label">КОЛИЧЕСТВО НОСОК</span>
+                <strong th:text="${item.wearCount}">0</strong>
+            </div>
+
+            <div class="item-notes"
+                 th:if="${item.notes != null and !item.notes.isBlank()}">
+
+                <span class="item-detail-label">ЗАМЕТКИ</span>
+
+                <p th:text="${item.notes}"></p>
+            </div>
+
+        </div>
+
+    </article>
+
+</main>
+
+<footer class="footer">
+    <span>WARDROBE ARCHIVE</span>
+    <span>PERSONAL COLLECTION</span>
+    <span>EST. 2026</span>
+</footer>
+
+</body>
+</html>

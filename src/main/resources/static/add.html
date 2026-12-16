@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <title>Add Item | Wardrobe</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="/" class="logo">WARDROBE<span>.</span></a>
+
+    <nav class="navigation">
+        <a href="/" class="nav-link">MY WARDROBE</a>
+        <a href="/add.html" class="nav-link active">ADD ITEM <span>+</span></a>
+    </nav>
+
+    <span class="header-caption">PERSONAL ARCHIVE</span>
+</header>
+
+<main class="page-container add-page">
+
+    <section class="page-heading">
+        <div>
+            <span class="eyebrow">PERSONAL COLLECTION / NEW ITEM</span>
+            <h1>Add item<span>.</span></h1>
+            <p class="page-description">
+                Добавление нового предмета в гардероб.
+            </p>
+        </div>
+    </section>
+
+    <form id="clothing-form" class="add-form">
+
+        <div class="form-layout">
+
+            <section class="form-photo-section">
+
+                <span class="section-number">01 / PHOTOGRAPH</span>
+
+                <label for="image-input" class="upload-area" id="upload-area">
+
+                    <img id="image-preview" class="image-preview hidden" alt="Предпросмотр фотографии">
+
+                    <div id="upload-placeholder" class="upload-placeholder">
+                        <span class="upload-icon">+</span>
+                        <span class="upload-title">Добавить фотографию</span>
+                        <span class="upload-description">
+                            Нажми, чтобы выбрать изображение
+                        </span>
+                        <span class="upload-formats">JPG / JPEG / PNG / WEBP</span>
+                    </div>
+
+                </label>
+
+                <input
+                        type="file"
+                        id="image-input"
+                        name="image"
+                        accept="image/jpeg,image/png,image/webp"
+                        hidden
+                        required
+                >
+
+                <button type="button" id="remove-image" class="text-button hidden">
+                    Удалить фотографию
+                </button>
+
+            </section>
+
+            <section class="form-details-section">
+
+                <span class="section-number">02 / INFORMATION</span>
+
+                <div class="form-field">
+                    <label for="name">НАЗВАНИЕ *</label>
+                    <input
+                            type="text"
+                            id="name"
+                            placeholder="Например, Oversized cotton T-shirt"
+                            required
+                            maxlength="150"
+                    >
+                </div>
+
+                <div class="form-field">
+                    <label for="category">КАТЕГОРИЯ *</label>
+                    <input
+                            type="text"
+                            id="category"
+                            placeholder="Например, T-shirt, Jeans, Shoes"
+                            required
+                            maxlength="80"
+                    >
+                    <span class="field-hint">
+                        Категории будут автоматически формироваться в гардеробе.
+                    </span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="color">ЦВЕТ</label>
+                        <input
+                                type="text"
+                                id="color"
+                                placeholder="Black"
+                                maxlength="80"
+                        >
+                    </div>
+
+                    <div class="form-field">
+                        <label for="brand">БРЕНД</label>
+                        <input
+                                type="text"
+                                id="brand"
+                                placeholder="Maison Margiela"
+                                maxlength="100"
+                        >
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label for="season">СЕЗОН</label>
+                    <input
+                            type="text"
+                            id="season"
+                            placeholder="Autumn, Winter"
+                    >
+                    <span class="field-hint">
+                        Несколько значений разделяй запятыми.
+                    </span>
+                </div>
+
+                <div class="form-field">
+                    <label for="style">СТИЛЬ</label>
+                    <input
+                            type="text"
+                            id="style"
+                            placeholder="Minimalism, Avant-garde"
+                    >
+                    <span class="field-hint">
+                        Несколько значений разделяй запятыми.
+                    </span>
+                </div>
+
+                <div class="form-field">
+                    <label for="notes">ЗАМЕТКИ</label>
+                    <textarea
+                            id="notes"
+                            rows="4"
+                            placeholder="Дополнительная информация о вещи..."
+                    ></textarea>
+                </div>
+
+                <button type="submit" id="submit-button" class="primary-button submit-button">
+                    Добавить в гардероб <span>→</span>
+                </button>
+
+                <div id="form-error" class="form-message error hidden"></div>
+
+            </section>
+
+        </div>
+
+    </form>
+
+    <section id="success-section" class="success-section hidden">
+
+        <div class="success-heading">
+            <span class="eyebrow">PERSONAL COLLECTION / ITEM CREATED</span>
+            <h2>Вещь добавлена<span>.</span></h2>
+            <p>Предмет сохранён в твоём гардеробе.</p>
+        </div>
+
+        <div class="success-content">
+
+            <div class="success-item">
+                <img id="success-image" src="" alt="Добавленная вещь">
+                <div>
+                    <span id="success-category" class="eyebrow"></span>
+                    <h3 id="success-name"></h3>
+                    <span id="success-color" class="success-color"></span>
+                </div>
+            </div>
+
+            <div class="qr-section">
+                <span class="section-number">ITEM QR CODE</span>
+                <img id="success-qr" src="" alt="QR-код предмета">
+                <p>Отсканируй QR-код, чтобы открыть страницу этой вещи.</p>
+                <a id="item-page-link" href="#" target="_blank" class="text-link">
+                    Открыть страницу предмета →
+                </a>
+                <a id="download-qr" href="#" download="wardrobe-qr.png" class="secondary-button">
+                    Скачать QR-код
+                </a>
+            </div>
+
+        </div>
+
+        <a href="/" class="primary-button">
+            Вернуться в гардероб <span>→</span>
+        </a>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <span>WARDROBE ARCHIVE</span>
+    <span>PERSONAL COLLECTION</span>
+    <span>EST. 2026</span>
+</footer>
+
+<script src="/js/add.js"></script>
+
+</body>
+</html>

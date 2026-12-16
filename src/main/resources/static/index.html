@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <title>My Wardrobe</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="/" class="logo">WARDROBE<span>.</span></a>
+
+    <nav class="navigation">
+        <a href="/" class="nav-link active">MY WARDROBE</a>
+        <a href="/add.html" class="nav-link">ADD ITEM <span>+</span></a>
+    </nav>
+
+    <span class="header-caption">PERSONAL ARCHIVE</span>
+</header>
+
+<main class="page-container">
+
+    <section class="page-heading">
+        <div>
+            <span class="eyebrow">PERSONAL COLLECTION / 001</span>
+            <h1>My wardrobe<span>.</span></h1>
+            <p class="page-description">
+                Персональный архив одежды и образов.
+            </p>
+        </div>
+
+        <a href="/add.html" class="primary-button">
+            <span>+</span> Добавить вещь
+        </a>
+    </section>
+
+    <section class="collection-stats">
+        <div class="stat">
+            <span class="stat-label">ВСЕГО ПРЕДМЕТОВ</span>
+            <span class="stat-value" id="total-count">—</span>
+        </div>
+
+        <div class="stat">
+            <span class="stat-label">КАТЕГОРИЙ</span>
+            <span class="stat-value" id="category-count">—</span>
+        </div>
+    </section>
+
+    <section class="collection-section">
+
+        <div class="collection-toolbar">
+            <h2>COLLECTION</h2>
+
+            <div class="toolbar-right">
+                <label for="search-input" class="search-wrapper">
+                    <span>⌕</span>
+                    <input
+                            type="search"
+                            id="search-input"
+                            placeholder="Поиск по гардеробу..."
+                    >
+                </label>
+
+                <select id="sort-select" class="sort-select">
+                    <option value="category">По категориям</option>
+                    <option value="name">По названию</option>
+                    <option value="newest">Сначала новые</option>
+                    <option value="oldest">Сначала старые</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="loading" class="message">
+            Загружаем гардероб...
+        </div>
+
+        <div id="error" class="message error hidden">
+            Не удалось загрузить гардероб.
+            <button id="retry-button" class="text-button">
+                Попробовать ещё раз
+            </button>
+        </div>
+
+        <div id="empty" class="empty-state hidden">
+            <span class="empty-mark">WARDROBE.</span>
+            <h3>Здесь пока пусто</h3>
+            <p>Добавь первую вещь в свою коллекцию.</p>
+            <a href="/add.html" class="primary-button">
+                Добавить первую вещь
+            </a>
+        </div>
+
+        <div id="no-results" class="message hidden">
+            Ничего не найдено.
+        </div>
+
+        <div id="wardrobe-container"></div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <span>WARDROBE ARCHIVE</span>
+    <span>PERSONAL COLLECTION</span>
+    <span>EST. 2026</span>
+</footer>
+
+<script src="/js/app.js"></script>
+
+</body>
+</html>
