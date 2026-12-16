@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>My Looks — Wardrobe</title>
+
+    <link rel="stylesheet" href="/css/looks.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="/" class="logo">WARDROBE<span>.</span></a>
+
+    <nav class="navigation">
+        <a href="/" class="nav-link">MY WARDROBE</a>
+        <a href="/looks.html" class="nav-link active">LOOKS</a>
+        <a href="/add.html" class="nav-link">ADD ITEM <span>+</span></a>
+    </nav>
+
+    <span class="header-caption">PERSONAL ARCHIVE</span>
+</header>
+
+<main class="page-container">
+
+    <section class="page-heading">
+        <div>
+            <span class="eyebrow">PERSONAL COLLECTION / 002</span>
+            <h1>My looks<span>.</span></h1>
+            <p class="page-description">
+                Собирай комплекты одежды для разных случаев.
+            </p>
+        </div>
+
+        <button id="new-look-button" class="primary-button">
+            <span>+</span> Создать образ
+        </button>
+    </section>
+
+    <section id="editor" class="editor-section hidden">
+
+        <div class="editor-heading">
+            <div>
+                <span class="eyebrow">LOOK EDITOR</span>
+                <h2 id="editor-title">Новый образ</h2>
+            </div>
+
+            <button id="close-editor-button" class="close-button"
+                    type="button" aria-label="Закрыть">
+                ×
+            </button>
+        </div>
+
+        <form id="look-form">
+
+            <input type="hidden" id="look-id">
+
+            <div class="form-grid">
+
+                <label class="form-field">
+                    <span>НАЗВАНИЕ ОБРАЗА *</span>
+                    <input
+                            id="look-name"
+                            type="text"
+                            placeholder="Например, Everyday look"
+                            required
+                    >
+                </label>
+
+                <label class="form-field">
+                    <span>МЕРОПРИЯТИЕ</span>
+                    <input
+                            id="look-event"
+                            type="text"
+                            placeholder="Например, Поход в театр"
+                    >
+                </label>
+
+                <label class="form-field">
+                    <span>ДАТА</span>
+                    <input
+                            id="look-date"
+                            type="date"
+                    >
+                </label>
+
+                <label class="form-field full-width">
+                    <span>ОПИСАНИЕ / ЗАМЕТКИ</span>
+                    <textarea
+                            id="look-notes"
+                            rows="3"
+                            placeholder="Дополнительная информация об образе..."
+                    ></textarea>
+                </label>
+
+            </div>
+
+            <div class="section-divider"></div>
+
+            <div class="section-title">
+                <div>
+                    <span class="eyebrow">OUTFIT COMPOSITION</span>
+                    <h3>Состав образа</h3>
+                </div>
+
+                <span class="section-hint">
+                    Нажми на ячейку, чтобы добавить вещь
+                </span>
+            </div>
+
+            <div id="slots-container" class="slots-grid">
+
+                <div class="slot" data-slot="top">
+                    <div class="slot-heading">
+                        <span class="slot-number">01</span>
+                        <span class="slot-name">Верх</span>
+                    </div>
+                    <div class="slot-content"></div>
+                </div>
+
+                <div class="slot" data-slot="bottom">
+                    <div class="slot-heading">
+                        <span class="slot-number">02</span>
+                        <span class="slot-name">Низ</span>
+                    </div>
+                    <div class="slot-content"></div>
+                </div>
+
+                <div class="slot" data-slot="shoes">
+                    <div class="slot-heading">
+                        <span class="slot-number">03</span>
+                        <span class="slot-name">Обувь</span>
+                    </div>
+                    <div class="slot-content"></div>
+                </div>
+
+                <div class="slot" data-slot="bag">
+                    <div class="slot-heading">
+                        <span class="slot-number">04</span>
+                        <span class="slot-name">Сумка</span>
+                    </div>
+                    <div class="slot-content"></div>
+                </div>
+
+                <div class="slot" data-slot="outerwear">
+                    <div class="slot-heading">
+                        <span class="slot-number">05</span>
+                        <span class="slot-name">Верхняя одежда</span>
+                    </div>
+                    <div class="slot-content"></div>
+                </div>
+
+            </div>
+
+            <div class="multi-slots">
+
+                <div class="multi-slot">
+                    <div class="multi-slot-heading">
+                        <div>
+                            <span class="eyebrow">06 / DETAILS</span>
+                            <h3>Аксессуары</h3>
+                        </div>
+
+                        <span class="multi-count" id="accessory-count">0</span>
+                    </div>
+
+                    <div id="accessory-items" class="multi-items"></div>
+
+                    <button
+                            type="button"
+                            class="add-item-button"
+                            data-multi="accessory">
+                        + Добавить аксессуар
+                    </button>
+                </div>
+
+                <div class="multi-slot">
+                    <div class="multi-slot-heading">
+                        <div>
+                            <span class="eyebrow">07 / EXTRA</span>
+                            <h3>Другие вещи</h3>
+                        </div>
+
+                        <span class="multi-count" id="other-count">0</span>
+                    </div>
+
+                    <div id="other-items" class="multi-items"></div>
+
+                    <button
+                            type="button"
+                            class="add-item-button"
+                            data-multi="other">
+                        + Добавить вещь
+                    </button>
+                </div>
+
+            </div>
+
+            <div id="form-error" class="form-error hidden"></div>
+
+            <div class="form-actions">
+                <button
+                        type="button"
+                        id="cancel-button"
+                        class="secondary-button">
+                    Отмена
+                </button>
+
+                <button type="submit" class="primary-button">
+                    Сохранить образ
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+    <section class="looks-section">
+
+        <div class="collection-toolbar">
+            <h2>SAVED LOOKS</h2>
+            <span id="looks-count" class="looks-count">0 ОБРАЗОВ</span>
+        </div>
+
+        <div id="looks-loading" class="message">
+            Загружаем образы...
+        </div>
+
+        <div id="looks-error" class="message error hidden">
+            Не удалось загрузить образы.
+            <button id="retry-looks-button" class="text-button">
+                Попробовать ещё раз
+            </button>
+        </div>
+
+        <div id="looks-empty" class="empty-state hidden">
+            <span class="empty-mark">LOOKS.</span>
+            <h3>Пока нет сохранённых образов</h3>
+            <p>Создай первый комплект одежды.</p>
+            <button id="empty-create-button" class="primary-button">
+                Создать образ
+            </button>
+        </div>
+
+        <div id="looks-container" class="looks-list"></div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <span>WARDROBE ARCHIVE</span>
+    <span>PERSONAL COLLECTION</span>
+    <span>EST. 2026</span>
+</footer>
+
+<script src="/js/looks.js"></script>
+
+</body>
+</html>

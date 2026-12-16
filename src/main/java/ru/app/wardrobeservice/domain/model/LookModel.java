@@ -10,7 +10,7 @@ import java.util.List;
 public class LookModel {
 
     @Schema(
-            description = "Уникальный идентификатор предмета одежды. Генерируется сервером.",
+            description = "Уникальный идентификатор образа. Генерируется сервером.",
             accessMode = Schema.AccessMode.READ_ONLY
     )
     private String id;
@@ -23,6 +23,24 @@ public class LookModel {
 
     private String createdAt;
 
+    // Основные ячейки образа
+    private String topId;
+
+    private String bottomId;
+
+    private String shoesId;
+
+    private String bagId;
+
+    private String outerwearId;
+
+    // Несколько аксессуаров
+    private List<String> accessoryIds = new ArrayList<>();
+
+    // Дополнительные вещи
+    private List<String> otherIds = new ArrayList<>();
+
+    // Общий список вещей для совместимости со старыми образами
     private List<String> clothingIds = new ArrayList<>();
 
     private String notes;

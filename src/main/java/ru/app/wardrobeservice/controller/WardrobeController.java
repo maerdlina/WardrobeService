@@ -1,4 +1,3 @@
-
 package ru.app.wardrobeservice.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -55,7 +54,7 @@ public class WardrobeController {
     )
     @Operation(
             summary = "Добавить предмет одежды",
-            description = "Принимает JSON и фотографию. Создаёт предмет, сохраняет фотографию и QR-код. Возвращает изображение QR-кода в Base64."
+            description = "Принимает JSON и фотографию. Создаёт предмет, сохраняет фотографию и QR-код."
     )
     public ClothingCreateResponse createClothing(
 
@@ -124,9 +123,7 @@ public class WardrobeController {
         return ResponseEntity.noContent().build();
     }
 
-    @GetMapping(
-            value = "/clothing/{id}/image"
-    )
+    @GetMapping("/clothing/{id}/image")
     @Operation(summary = "Получить фотографию предмета одежды")
     public ResponseEntity<byte[]> getClothingImage(
             @PathVariable String id
@@ -155,7 +152,7 @@ public class WardrobeController {
             value = "/clothing/{id}/qr",
             produces = MediaType.IMAGE_PNG_VALUE
     )
-    @Operation(summary = "Получить сохранённое изображение QR-кода")
+    @Operation(summary = "Получить QR-код")
     public ResponseEntity<byte[]> getQr(
             @PathVariable String id
     ) throws Exception {
@@ -171,10 +168,20 @@ public class WardrobeController {
                 .body(qr);
     }
 
+    // LOOKS
+
     @GetMapping("/looks")
     @Operation(summary = "Получить все образы")
     public List<LookModel> getAllLooks() throws Exception {
         return wardrobeService.getAllLooks();
+    }
+
+    @GetMapping("/looks/{id}")
+    @Operation(summary = "Получить образ по ID")
+    public LookModel getLook(
+            @PathVariable String id
+    ) throws Exception {
+        return wardrobeService.getLook(id);
     }
 
     @PostMapping("/looks")
@@ -183,5 +190,25 @@ public class WardrobeController {
             @RequestBody LookModel look
     ) throws Exception {
         return wardrobeService.createLook(look);
+    }
+
+    @PutMapping("/looks/{id}")
+    @Operation(summary = "Изменить образ")
+    public LookModel updateLook(
+            @PathVariable String id,
+            @RequestBody LookModel look
+    ) throws Exception {
+        return wardrobeService.updateLook(id, look);
+    }
+
+    @DeleteMapping("/looks/{id}")
+    @Operation(summary = "Удалить образ")
+    public ResponseEntity<Void> deleteLook(
+            @PathVariable String id
+    ) throws Exception {
+
+        wardrobeService.deleteLook(id);
+
+        return ResponseEntity.noContent().build();
     }
 }

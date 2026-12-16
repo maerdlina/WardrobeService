@@ -1,4 +1,3 @@
-
 package ru.app.wardrobeservice.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -17,7 +16,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Stream;
 
@@ -103,25 +105,18 @@ public class WardrobeService {
 
         try {
 
-            // 1. Сохраняем фотографию
             saveImage(item, image);
             imagePath = root.resolve(item.getImage()).normalize();
 
-            // 2. Формируем адрес пользовательской страницы
             String clothingUrl = publicBaseUrl.replaceAll("/+$", "")
                     + "/clothing/"
                     + id;
 
-            // 3. Генерируем QR-код
             byte[] qrCode = qrService.generate(clothingUrl);
 
-            // 4. Создаём директорию для QR-кодов перед записью
             Files.createDirectories(qrDir);
-
-            // 5. Сохраняем QR-код
             Files.write(qrPath, qrCode);
 
-            // 6. Сохраняем Markdown
             saveClothing(item);
 
             return item;
@@ -360,9 +355,14 @@ public class WardrobeService {
 
     public LookModel createLook(LookModel look) throws Exception {
 
+        if (look.getName() == null || look.getName().isBlank()) {
+            throw new IllegalArgumentException("Название образа обязательно");
+        }
+
         look.setId(UUID.randomUUID().toString());
         look.setCreatedAt(LocalDate.now().toString());
 
+        updateLookClothingIds(look);
         saveLook(look);
 
         return look;
@@ -375,6 +375,90 @@ public class WardrobeService {
                     .filter(path -> path.toString().endsWith(".md"))
                     .map(this::readLook)
                     .toList();
+        }
+    }
+
+    public LookModel getLook(String id) throws Exception {
+
+        Path file = looksDir.resolve(id + ".md").normalize();
+
+        if (!file.startsWith(looksDir) || !Files.exists(file)) {
+            throw new IllegalArgumentException("Look not found");
+        }
+
+        return readLook(file);
+    }
+
+    public LookModel updateLook(
+            String id,
+            LookModel updated
+    ) throws Exception {
+
+        if (updated.getName() == null || updated.getName().isBlank()) {
+            throw new IllegalArgumentException("Название образа обязательно");
+        }
+
+        LookModel existing = getLook(id);
+
+        existing.setName(updated.getName());
+        existing.setEvent(updated.getEvent());
+        existing.setEventDate(updated.getEventDate());
+        existing.setTopId(updated.getTopId());
+        existing.setBottomId(updated.getBottomId());
+        existing.setShoesId(updated.getShoesId());
+        existing.setBagId(updated.getBagId());
+        existing.setOuterwearId(updated.getOuterwearId());
+        existing.setAccessoryIds(updated.getAccessoryIds());
+        existing.setOtherIds(updated.getOtherIds());
+        existing.setNotes(updated.getNotes());
+        existing.setClothingIds(new ArrayList<>());
+
+        updateLookClothingIds(existing);
+        saveLook(existing);
+
+        return existing;
+    }
+
+    public void deleteLook(String id) throws Exception {
+
+        Path file = looksDir.resolve(id + ".md").normalize();
+
+        if (!file.startsWith(looksDir) || !Files.exists(file)) {
+            throw new IllegalArgumentException("Look not found");
+        }
+
+        Files.delete(file);
+    }
+
+    private void updateLookClothingIds(LookModel look) {
+
+        Set<String> ids = new LinkedHashSet<>();
+
+        addId(ids, look.getTopId());
+        addId(ids, look.getBottomId());
+        addId(ids, look.getShoesId());
+        addId(ids, look.getBagId());
+        addId(ids, look.getOuterwearId());
+
+        if (look.getAccessoryIds() != null) {
+            look.getAccessoryIds().forEach(id -> addId(ids, id));
+        }
+
+        if (look.getOtherIds() != null) {
+            look.getOtherIds().forEach(id -> addId(ids, id));
+        }
+
+        if (look.getClothingIds() != null) {
+            look.getClothingIds().forEach(id -> addId(ids, id));
+        }
+
+        look.setClothingIds(new ArrayList<>(ids));
+    }
+
+    private void addId(Set<String> ids, String id) {
+
+        if (id != null && !id.isBlank()) {
+            ids.add(id);
         }
     }
 
@@ -397,10 +481,14 @@ public class WardrobeService {
 
             String content = Files.readString(file);
 
+            if (!content.startsWith("---\n")) {
+                throw new IllegalArgumentException("Invalid Look file");
+            }
+
             int end = content.indexOf("\n---", 4);
 
-            if (!content.startsWith("---\n") || end < 0) {
-                throw new IllegalArgumentException("Invalid Look file");
+            if (end < 0) {
+                throw new IllegalArgumentException("Invalid Look metadata");
             }
 
             LookModel look = yamlMapper.readValue(
@@ -412,6 +500,18 @@ public class WardrobeService {
 
             if (!body.isEmpty()) {
                 look.setNotes(body);
+            }
+
+            if (look.getAccessoryIds() == null) {
+                look.setAccessoryIds(new ArrayList<>());
+            }
+
+            if (look.getOtherIds() == null) {
+                look.setOtherIds(new ArrayList<>());
+            }
+
+            if (look.getClothingIds() == null) {
+                look.setClothingIds(new ArrayList<>());
             }
 
             return look;
